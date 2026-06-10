@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Controle de Veículos — Showcase</title>
+  <meta name="description" content="Sistema full-stack de gestão de frota corporativa. Reservas com aprovação, controle de KM, troca de responsável auditada e quiosque com foto. React + Node.js + PostgreSQL." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ══ NAVBAR ══════════════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <div class="nav-logo-icon">🚗</div>
+        <span>Frota<strong>Control</strong></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#arquitetura">Arquitetura</a></li>
+        <li><a href="#codigo">Código</a></li>
+      </ul>
+      <button class="theme-btn" id="themeToggle" title="Alternar tema">🌙</button>
+    </div>
+  </nav>
+
+  <!-- ══ HERO ════════════════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-particles" id="particles"></div>
+
+    <div class="hero-left">
+      <span class="hero-badge" id="heroBadge">Full-Stack · React + Node.js + PostgreSQL</span>
+      <h1 class="hero-title">
+        <span id="heroLine1">Controle de</span>
+        <span id="heroLine2">Veículos<span class="accent">.</span></span>
+      </h1>
+      <p class="hero-sub" id="heroSub">
+        Gestão completa de frota corporativa — reservas com aprovação, entrega e
+        devolução com controle de KM, troca de responsável auditada e quiosque
+        com registro fotográfico.
+      </p>
+      <div class="hero-tags" id="heroTags">
+        <span class="tag blue">React 18</span>
+        <span class="tag yellow">GSAP 3</span>
+        <span class="tag teal">Node.js</span>
+        <span class="tag green">PostgreSQL</span>
+        <span class="tag purple">JWT Auth</span>
+        <span class="tag orange">Supabase Storage</span>
+      </div>
+      <div class="hero-ctas" id="heroCtas">
+        <a href="#features" class="cta-primary">Ver Funcionalidades ↓</a>
+        <a href="#codigo" class="cta-outline">Ver Código</a>
+      </div>
+    </div>
+
+    <div class="hero-right" id="heroMockup">
+      <div class="mockup-window">
+        <div class="mockup-bar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="mockup-url">localhost:5173/admin</span>
+        </div>
+        <div class="mockup-body">
+          <aside class="mock-sidebar">
+            <div class="mock-brand">🚗 Frota</div>
+            <a class="mock-item active">📊 Dashboard</a>
+            <a class="mock-item warn">📥 Solicitações<span class="mock-badge">2</span></a>
+            <a class="mock-item">🔑 Liberação Direta</a>
+            <a class="mock-item">🚙 Veículos</a>
+            <a class="mock-item">👥 Cadastros</a>
+            <a class="mock-item">🕓 Histórico</a>
+            <a class="mock-item">📈 Relatórios</a>
+          </aside>
+          <div class="mock-main">
+            <div class="mock-topbar">
+              <span class="mock-title">Dashboard da Frota</span>
+              <div class="mock-topbar-right">
+                <span class="mock-bell">🔔<span class="notif-dot"></span></span>
+                <div class="mock-avatar">A</div>
+              </div>
+            </div>
+            <div class="mock-content">
+              <div class="mock-alert">⚠️ 1 veículo <strong>em atraso</strong> · 2 solicitações pendentes</div>
+              <div class="mock-stats">
+                <div class="mock-stat blue"><b>8</b><small>Frota ativa</small></div>
+                <div class="mock-stat orange"><b>2</b><small>Pendentes</small></div>
+                <div class="mock-stat blue2"><b>3</b><small>Em uso</small></div>
+                <div class="mock-stat green"><b>27</b><small>Finalizadas</small></div>
+              </div>
+              <div class="mock-section-title">Veículos em circulação</div>
+              <div class="mock-table">
+                <div class="mock-row"><span>Fiat Strada · ABC-1D23</span><span class="mk-badge green">em uso · João</span></div>
+                <div class="mock-row"><span>VW Saveiro · DEF-4G56</span><span class="mk-badge orange">devolução hoje</span></div>
+                <div class="mock-row"><span>Fiat Mobi · GHI-7J89</span><span class="mk-badge red">⚠️ em atraso</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ STATS ═══════════════════════════════════════════════════ -->
+  <section class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-pill"><span class="count" data-to="3">0</span><small>Perfis de acesso</small></div>
+      <div class="stat-pill"><span class="count" data-to="7">0</span><small>Status de reserva</small></div>
+      <div class="stat-pill"><span class="count" data-to="30">0</span><small>Endpoints REST</small></div>
+      <div class="stat-pill"><span class="count" data-to="100">0</span><small>% Responsivo</small></div>
+      <div class="stat-pill"><span class="count" data-to="7">0</span><small>Tabelas no banco</small></div>
+    </div>
+  </section>
+
+  <!-- ══ SOBRE ════════════════════════════════════════════════════ -->
+  <section class="section" id="sobre">
+    <div class="container">
+      <header class="section-header reveal">
+        <span class="sec-tag">O Projeto</span>
+        <h2>O que é o Controle de Veículos?</h2>
+        <p>Uma plataforma completa para gerenciar a frota corporativa — do pedido do colaborador à devolução da chave, com rastreabilidade total de quem está com cada veículo.</p>
+      </header>
+      <div class="cards-2x2">
+        <div class="info-card reveal-left">
+          <div class="info-icon">🔑</div>
+          <h3>Problema Resolvido</h3>
+          <p>O controle de chaves e veículos da empresa era feito na base da confiança: sem registro de quem retirou, quando devolveu ou quantos KM rodou. O sistema digitaliza todo o ciclo com auditoria completa.</p>
+        </div>
+        <div class="info-card reveal-right">
+          <div class="info-icon">⚙️</div>
+          <h3>Como Funciona</h3>
+          <p>O <strong>colaborador</strong> solicita um veículo informando finalidade e período. O <strong>admin</strong> aprova, confirma a entrega com KM inicial e, na devolução, registra o KM final — o sistema calcula a quilometragem rodada.</p>
+        </div>
+        <div class="info-card reveal-left">
+          <div class="info-icon">🔁</div>
+          <h3>Responsabilidade Rastreável</h3>
+          <p>Durante o uso, a chave pode mudar de mãos. A <strong>troca de responsável</strong> registra atomicamente quem passou, quem recebeu e o motivo — e o histórico mostra a cadeia completa de custódia do veículo.</p>
+        </div>
+        <div class="info-card reveal-right">
+          <div class="info-icon">📸</div>
+          <h3>Quiosque com Foto</h3>
+          <p>Um tablet no local de retirada, protegido por PIN, fotografa o motorista na retirada e na devolução. As fotos vão para storage privado com URLs assinadas — evidência visual de cada movimentação.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FEATURES ═════════════════════════════════════════════════ -->
+  <section class="section alt" id="features">
+    <div class="container">
+      <header class="section-header reveal">
+        <span class="sec-tag">Funcionalidades</span>
+        <h2>O que o sistema faz</h2>
+        <p>Seis módulos integrados cobrindo todo o ciclo de vida de uma reserva de veículo.</p>
+      </header>
+      <div class="features-grid">
+
+        <div class="feat-card reveal-card" data-d="0">
+          <div class="feat-icon-wrap blue"><span>📋</span></div>
+          <h3>Reservas com Aprovação</h3>
+          <p>Ciclo completo: pendente → aprovada → em uso → finalizada. Verificação de conflito de horário com buffer de 30 min entre usos para inspeção do veículo.</p>
+          <ul>
+            <li>✓ Detecção de conflito por período</li>
+            <li>✓ KM inicial e final registrados</li>
+            <li>✓ Atraso marcado automaticamente</li>
+          </ul>
+        </div>
+
+        <div class="feat-card reveal-card" data-d="0.08">
+          <div class="feat-icon-wrap yellow"><span>🔁</span></div>
+          <h3>Troca de Responsável</h3>
+          <p>A chave pode ser repassada durante o uso — para outro colaborador ou motorista externo sem login. Cada troca gera um evento auditável com origem, destino e motivo.</p>
+          <ul>
+            <li>✓ Transação atômica no banco</li>
+            <li>✓ Cadeia de custódia completa</li>
+            <li>✓ Suporte a motorista externo</li>
+          </ul>
+        </div>
+
+        <div class="feat-card reveal-card" data-d="0.16">
+          <div class="feat-icon-wrap green"><span>🔑</span></div>
+          <h3>Liberação Direta</h3>
+          <p>Para demandas imediatas, o admin entrega a chave na hora: a reserva nasce em uso, com KM inicial gravado, pulando a etapa de solicitação — mas mantendo todo o registro.</p>
+          <ul>
+            <li>✓ Reserva criada já em uso</li>
+            <li>✓ Responsável com ou sem login</li>
+            <li>✓ Distinguida nos relatórios</li>
+          </ul>
+        </div>
+
+        <div class="feat-card reveal-card" data-d="0.24">
+          <div class="feat-icon-wrap red"><span>📸</span></div>
+          <h3>Quiosque com PIN</h3>
+          <p>Tablet no ponto de retirada, sem login — protegido por PIN com comparação em tempo constante. Selfie na retirada e na devolução, armazenada em bucket privado.</p>
+          <ul>
+            <li>✓ PIN timing-safe (anti timing attack)</li>
+            <li>✓ Fotos no Supabase Storage</li>
+            <li>✓ Auditoria com URLs assinadas</li>
+          </ul>
+        </div>
+
+        <div class="feat-card reveal-card" data-d="0.32">
+          <div class="feat-icon-wrap purple"><span>📊</span></div>
+          <h3>Histórico &amp; Relatórios</h3>
+          <p>Histórico filtrado por veículo, colaborador, status e período. Relatórios com agregados por status, finalidade, veículo e colaborador — separando reservas de liberações diretas.</p>
+          <ul>
+            <li>✓ Filtros combináveis</li>
+            <li>✓ Agregados em uma única query</li>
+            <li>✓ KM rodado por veículo</li>
+          </ul>
+        </div>
+
+        <div class="feat-card reveal-card" data-d="0.40">
+          <div class="feat-icon-wrap orange"><span>🛡️</span></div>
+          <h3>Gestão &amp; Segurança</h3>
+          <p>Perfil TI gerencia usuários, reseta senhas e bloqueia acessos com efeito imediato. Cada tentativa de login — sucesso ou falha — é registrada com IP e horário.</p>
+          <ul>
+            <li>✓ Logs de acesso com IP</li>
+            <li>✓ Rate limit no login e quiosque</li>
+            <li>✓ Helmet + CORS restritivo</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FLUXO ════════════════════════════════════════════════════ -->
+  <section class="section" id="fluxo">
+    <div class="container">
+      <header class="section-header reveal">
+        <span class="sec-tag">Fluxo Operacional</span>
+        <h2>Como funciona na prática</h2>
+        <p>O ciclo completo — da solicitação à devolução da chave — com todos os atores envolvidos.</p>
+      </header>
+      <div class="flow-wrap">
+        <div class="flow-step reveal-card" data-d="0">
+          <div class="flow-num">1</div>
+          <div class="flow-body">
+            <span class="flow-role gerente">Colaborador</span>
+            <h3>Solicita Veículo</h3>
+            <p>Escolhe o veículo disponível, informa finalidade, destino e período de uso.</p>
+          </div>
+        </div>
+        <div class="flow-arr">→</div>
+        <div class="flow-step reveal-card" data-d="0.10">
+          <div class="flow-num">2</div>
+          <div class="flow-body">
+            <span class="flow-role master">Admin</span>
+            <h3>Analisa o Pedido</h3>
+            <p>Aprova ou recusa a solicitação — podendo trocar o veículo e anexar observações.</p>
+          </div>
+        </div>
+        <div class="flow-arr">→</div>
+        <div class="flow-step reveal-card" data-d="0.20">
+          <div class="flow-num">3</div>
+          <div class="flow-body">
+            <span class="flow-role master">Admin</span>
+            <h3>Confirma Entrega</h3>
+            <p>Entrega a chave e grava o KM inicial. A reserva passa para "em uso".</p>
+          </div>
+        </div>
+        <div class="flow-arr">→</div>
+        <div class="flow-step reveal-card" data-d="0.30">
+          <div class="flow-num">4</div>
+          <div class="flow-body">
+            <span class="flow-role gerente">Responsável</span>
+            <h3>Usa o Veículo</h3>
+            <p>Pode transferir a responsabilidade a um colega — cada troca vira evento auditável.</p>
+          </div>
+        </div>
+        <div class="flow-arr">→</div>
+        <div class="flow-step reveal-card" data-d="0.40">
+          <div class="flow-num">5</div>
+          <div class="flow-body">
+            <span class="flow-role done">Concluído</span>
+            <h3>Devolução</h3>
+            <p>Admin registra o KM final, o sistema calcula o KM rodado e atualiza o veículo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ STACK ════════════════════════════════════════════════════ -->
+  <section class="section alt" id="stack">
+    <div class="container">
+      <header class="section-header reveal">
+        <span class="sec-tag">Stack Técnica</span>
+        <h2>Tecnologias utilizadas</h2>
+        <p>Stack moderna escolhida para performance, DX e facilidade de deploy independente.</p>
+      </header>
+      <div class="stack-grid">
+
+        <div class="stack-col reveal-left">
+          <div class="stack-col-head"><span>⚛️</span><h3>Frontend</h3></div>
+          <div class="stack-list">
+            <div class="stack-row">
+              <span class="si">⚡</span>
+              <div><strong>React 18 + Vite 5</strong><p>SPA com roteamento via React Router v6 e rotas protegidas por perfil. HMR instantâneo e build otimizado.</p></div>
+            </div>
+            <div class="stack-row gsap-row">
+              <span class="si">🎬</span>
+              <div><strong>GSAP 3</strong><p>Transições de página e listas com stagger — componentes <code>PageTransition</code> e <code>StaggerList</code> reutilizáveis.</p></div>
+            </div>
+            <div class="stack-row">
+              <span class="si">🌐</span>
+              <div><strong>Axios</strong><p>Cliente HTTP com interceptor que injeta o token JWT em todas as requisições autenticadas.</p></div>
+            </div>
+            <div class="stack-row">
+              <span class="si">📱</span>
+              <div><strong>PWA</strong><p>Service Worker registrado no boot — o sistema instala como app no celular dos colaboradores.</p></div>
+            </div>
+            <div class="stack-row">
+              <span class="si">🔔</span>
+              <div><strong>React Hot Toast</strong><p>Feedback visual imediato para ações de sucesso, erro e validação.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-col reveal-right">
+          <div class="stack-col-head"><span>🖥️</span><h3>Backend</h3></div>
+          <div class="stack-list">
+            <div class="stack-row">
+              <span class="si">🟢</span>
+              <div><strong>Node.js + Express</strong><p>API REST com roteamento modular por entidade: auth, veículos, reservas, usuários, motoristas e checkout.</p></div>
+            </div>
+            <div class="stack-row">
+              <span class="si">🔐</span>
+              <div><strong>JWT + bcryptjs</strong><p>Autenticação stateless com expiração de 12h. Senhas com hash bcrypt (salt 10) e role guard por perfil.</p></div>
+            </div>
+            <div class="stack-row">
+              <span class="si">🐘</span>
+              <div><strong>PostgreSQL (pg)</strong><p>Driver nativo com pool de conexões, prepared statements e transações atômicas para operações críticas.</p></div>
+            </div>
+            <div class="stack-row">
+              <span class="si">🛡️</span>
+              <div><strong>Helmet + Rate Limit</strong><p>Headers de segurança, CORS restritivo em produção e rate limit no login (anti brute-force) e no quiosque.</p></div>
+            </div>
+            <div class="stack-row">
+              <span class="si">📎</span>
+              <div><strong>Multer + Supabase Storage</strong><p>Upload de fotos em memória (limite 8MB) direto para bucket privado, com paths sanitizados.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-col reveal-left">
+          <div class="stack-col-head"><span>☁️</span><h3>Deploy</h3></div>
+          <div class="stack-list">
+            <div class="stack-row">
+              <span class="si">▲</span>
+              <div><strong>Vercel (Frontend)</strong><p>Deploy automático via Git. SPA routing via <code>vercel.json</code> com rewrite para <code>index.html</code>.</p></div>
+            </div>
+            <div class="stack-row">
+              <span class="si">🚀</span>
+              <div><strong>Render (Backend)</strong><p>Web service Node.js com auto-deploy via <code>render.yaml</code>. Health check em <code>/api/health</code>.</p></div>
+            </div>
+            <div class="stack-row">
+              <span class="si">🌿</span>
+              <div><strong>Supabase Cloud</strong><p>PostgreSQL gerenciado via connection pooling + Storage privado para as fotos do quiosque.</p></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PERFIS ═══════════════════════════════════════════════════ -->
+  <section class="section" id="perfis">
+    <div class="container">
+      <header class="section-header reveal">
+        <span class="sec-tag">Perfis de Acesso</span>
+        <h2>Colaborador, Admin e TI</h2>
+        <p>Três níveis de acesso com permissões distintas, controlados por middleware JWT no backend.</p>
+      </header>
+      <div class="perfis-grid">
+        <div class="perfil-card gerente-card reveal-left">
+          <div class="perfil-head">
+            <div class="perfil-av gerente-av">C</div>
+            <div><h3>Colaborador</h3><p>Solicita e usa veículos</p></div>
+          </div>
+          <ul class="perm-list">
+            <li class="ok">Solicitar reserva de veículo</li>
+            <li class="ok">Ver disponibilidade da frota</li>
+            <li class="ok">Acompanhar suas reservas</li>
+            <li class="ok">Cancelar reserva pendente/aprovada</li>
+            <li class="ok">Transferir responsabilidade em uso</li>
+            <li class="ok">Adicionar observações à reserva</li>
+            <li class="no">Sem aprovação de solicitações</li>
+            <li class="no">Sem gestão da frota</li>
+            <li class="no">Sem acesso a relatórios</li>
+          </ul>
+        </div>
+        <div class="perfil-card master-card reveal">
+          <div class="perfil-head">
+            <div class="perfil-av master-av">A</div>
+            <div><h3>Admin</h3><p>Gestor da frota</p></div>
+          </div>
+          <ul class="perm-list">
+            <li class="ok">Aprovar ou recusar solicitações</li>
+            <li class="ok">Confirmar entrega com KM inicial</li>
+            <li class="ok">Confirmar devolução com KM final</li>
+            <li class="ok">Liberação direta (chave na hora)</li>
+            <li class="ok">CRUD de veículos e motoristas</li>
+            <li class="ok">Criar colaboradores</li>
+            <li class="ok">Histórico e relatórios agregados</li>
+            <li class="no">Sem criação de admins ou TI</li>
+            <li class="no">Sem acesso aos logs de acesso</li>
+          </ul>
+        </div>
+        <div class="perfil-card ti-card reveal-right">
+          <div class="perfil-head">
+            <div class="perfil-av ti-av">TI</div>
+            <div><h3>TI</h3><p>Administrador do sistema</p></div>
+          </div>
+          <ul class="perm-list">
+            <li class="ok">Tudo que o Admin faz</li>
+            <li class="ok">CRUD completo de usuários</li>
+            <li class="ok">Criar admins e contas TI</li>
+            <li class="ok">Resetar senhas</li>
+            <li class="ok">Bloquear usuários (efeito imediato)</li>
+            <li class="ok">Logs de login com IP e horário</li>
+            <li class="ok">Auditoria das fotos do quiosque</li>
+            <li class="ok">URLs assinadas temporárias</li>
+            <li class="no">Não pode bloquear a si mesmo</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ARQUITETURA ══════════════════════════════════════════════ -->
+  <section class="section alt" id="arquitetura">
+    <div class="container">
+      <header class="section-header reveal">
+        <span class="sec-tag">Arquitetura</span>
+        <h2>Como as peças se encaixam</h2>
+        <p>Arquitetura desacoplada com frontend SPA e backend REST totalmente separados e implantados de forma independente.</p>
+      </header>
+      <div class="arch reveal">
+        <div class="arch-layer client-layer">
+          <div class="arch-label">Client Layer</div>
+          <div class="arch-row">
+            <div class="arch-box"><span>⚛️</span><strong>React App</strong><small>Vite · React Router · PWA</small></div>
+            <div class="arch-box highlight"><span>🎬</span><strong>GSAP 3</strong><small>Animações UI</small></div>
+            <div class="arch-box"><span>📟</span><strong>Quiosque</strong><small>Tablet · PIN · Câmera</small></div>
+          </div>
+        </div>
+        <div class="arch-connector">↓ HTTPS + JWT Bearer Token / PIN Header</div>
+        <div class="arch-layer api-layer">
+          <div class="arch-label">API Layer — Express</div>
+          <div class="arch-row">
+            <div class="arch-box"><span>🔐</span><strong>Auth Middleware</strong><small>JWT Verify · Role Guard</small></div>
+            <div class="arch-box"><span>🛣️</span><strong>30+ Endpoints REST</strong><small>/api/* módulos</small></div>
+            <div class="arch-box"><span>🛡️</span><strong>Hardening</strong><small>Helmet · Rate Limit · CORS</small></div>
+          </div>
+        </div>
+        <div class="arch-connector">↓ pg Pool (SSL) / Supabase SDK</div>
+        <div class="arch-layer db-layer">
+          <div class="arch-label">Data Layer — PostgreSQL + Supabase</div>
+          <div class="arch-row">
+            <div class="arch-box"><span>🐘</span><strong>PostgreSQL</strong><small>7 tabelas · transações</small></div>
+            <div class="arch-box"><span>📦</span><strong>Storage</strong><small>Fotos do quiosque</small></div>
+            <div class="arch-box"><span>🕓</span><strong>Job de Atrasos</strong><small>Marca atrasos a cada 5 min</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CÓDIGO ═══════════════════════════════════════════════════ -->
+  <section class="section" id="codigo">
+    <div class="container">
+      <header class="section-header reveal">
+        <span class="sec-tag">Destaques de Código</span>
+        <h2>Partes interessantes do código</h2>
+        <p>Trechos reais do projeto com contexto e explicação técnica detalhada.</p>
+      </header>
+
+      <div class="tabs reveal" id="codeTabs">
+        <button class="tab active" data-tab="transfer">🔁 Transferência Atômica</button>
+        <button class="tab" data-tab="auth">🔐 JWT Middleware</button>
+        <button class="tab" data-tab="pin">📸 PIN Timing-Safe</button>
+        <button class="tab" data-tab="report">📊 Relatório Agregado</button>
+      </div>
+
+      <div class="tab-panel active" id="panel-transfer">
+        <div class="code-meta reveal">
+          <code class="file-badge">backend/src/controllers/reservasController.js</code>
+          <p>A troca de responsável precisa atualizar a reserva <strong>e</strong> gravar o evento de auditoria — ou tudo, ou nada. A transação garante que nunca exista uma troca sem rastro. Antes de gravar, o código resolve o nome de quem era o responsável (colaborador atual, externo ou o dono original) para o histórico ficar legível.</p>
+        </div>
+        <pre><code class="language-javascript">// Responsavel atual, admin ou TI podem transferir
+const podeTransferir =
+  req.user.role === 'admin' ||
+  req.user.role === 'ti' ||
+  ehResponsavelAtual(r, req.user.id);
+if (!podeTransferir)
+  return res.status(403).json({ error: 'Sem permissao para transferir esta reserva' });
+
+// Novo responsável: colaborador com login OU motorista externo (nome livre)
+let novoRespId = null;
+let novoExterno = null;
+if (novo_responsavel_id) {
+  const novoUser = await db.prepare(
+    'SELECT id, nome, bloqueado FROM usuarios WHERE id = ?'
+  ).get(novo_responsavel_id);
+  if (!novoUser)          return res.status(404).json({ error: 'Novo responsavel nao encontrado' });
+  if (novoUser.bloqueado) return res.status(400).json({ error: 'Novo responsavel esta bloqueado' });
+  novoRespId = novo_responsavel_id;
+} else {
+  novoExterno = externoNome;
+}
+
+// Nome de quem era antes (para a auditoria ficar legível)
+let origemNome;
+if (r.responsavel_atual_id) {
+  origemNome = (await db.prepare('SELECT nome FROM usuarios WHERE id = ?')
+    .get(r.responsavel_atual_id))?.nome;
+} else if (r.responsavel_externo_nome) {
+  origemNome = r.responsavel_externo_nome;
+} else {
+  origemNome = (await db.prepare('SELECT nome FROM usuarios WHERE id = ?')
+    .get(r.usuario_id))?.nome;
+}
+
+// TRANSAÇÃO: atualização + evento gravados atomicamente
+await db.transaction(async (tx) => {
+  await tx.prepare(
+    'UPDATE reservas SET responsavel_atual_id = ?, responsavel_externo_nome = ? WHERE id = ?'
+  ).run(novoRespId, novoExterno, id);
+
+  await tx.prepare(`
+    INSERT INTO reserva_eventos
+      (reserva_id, tipo, autor_id, alvo_usuario_id, alvo_externo_nome, origem_nome, texto)
+    VALUES (?, 'transferencia', ?, ?, ?, ?, ?)
+  `).run(id, req.user.id, novoRespId, novoExterno, origemNome || null, motivo || null);
+});
+
+res.json({ ok: true });</code></pre>
+      </div>
+
+      <div class="tab-panel" id="panel-auth">
+        <div class="code-meta reveal">
+          <code class="file-badge">backend/src/middlewares/authMiddleware.js</code>
+          <p>Diferente de um middleware JWT comum, este consulta o banco a cada requisição para verificar o flag <code>bloqueado</code> — quando o TI bloqueia alguém, o efeito é <strong>imediato</strong>, mesmo que o token ainda esteja válido. O <code>requireRole()</code> é composável: aceita N perfis e é aplicado por rota.</p>
+        </div>
+        <pre><code class="language-javascript">const autenticar = asyncH(async (req, res, next) => {
+  const header = req.headers.authorization || '';
+  const token = header.startsWith('Bearer ') ? header.slice(7) : null;
+  if (!token) return res.status(401).json({ error: 'Token nao informado' });
+
+  let payload;
+  try {
+    payload = jwt.verify(token, process.env.JWT_SECRET);
+  } catch {
+    return res.status(401).json({ error: 'Token invalido ou expirado' });
+  }
+
+  // Busca o usuário a cada request: bloqueio tem efeito IMEDIATO,
+  // mesmo com um JWT ainda dentro da validade de 12h
+  const user = await db.prepare(
+    'SELECT id, nome, email, role, bloqueado FROM usuarios WHERE id = ?'
+  ).get(payload.id);
+
+  if (!user)           return res.status(401).json({ error: 'Usuario nao encontrado' });
+  if (user.bloqueado)  return res.status(403).json({ error: 'Usuario bloqueado' });
+
+  req.user = user;
+  next();
+});
+
+// Guard composável — aceita N perfis
+function requireRole(...roles) {
+  return (req, res, next) => {
+    if (!req.user) return res.status(401).json({ error: 'Nao autenticado' });
+    if (!roles.includes(req.user.role)) {
+      return res.status(403).json({ error: 'Acesso negado para o seu perfil' });
+    }
+    next();
+  };
+}
+
+// Uso nas rotas (composição de middlewares Express):
+// router.use(autenticar);                                  → todas exigem login
+// router.post('/', requireRole('admin'), ctrl.criar);      → só admin
+// router.get('/logs', requireRole('ti'), ctrl.logs);       → só TI</code></pre>
+      </div>
+
+      <div class="tab-panel" id="panel-pin">
+        <div class="code-meta reveal">
+          <code class="file-badge">backend/src/middlewares/quiosquePin.js + checkoutController.js</code>
+          <p>O quiosque roda num tablet sem login — a proteção é um PIN comparado com <code>crypto.timingSafeEqual()</code>, imune a timing attacks. O nome do arquivo da foto usa o <strong>timestamp do servidor</strong> (não do tablet) e o path passa por sanitização antes de ir para o bucket privado.</p>
+        </div>
+        <pre><code class="language-javascript">// Comparação em tempo constante — sem vazamento por timing
+function pinIgual(a, b) {
+  const ab = Buffer.from(String(a));
+  const bb = Buffer.from(String(b));
+  if (ab.length !== bb.length) return false;
+  return crypto.timingSafeEqual(ab, bb);
+}
+
+// ── No upload da foto (checkoutController.js) ──────────────
+// Pasta segregada: motorista cadastrado vs digitado à mão
+if (cadastrado && pessoaId) {
+  const m = await db.prepare('SELECT id, nome FROM motoristas WHERE id = ?').get(pessoaId);
+  if (!m) return res.status(404).json({ error: 'Motorista nao encontrado' });
+  motoristaId = m.id; nome = m.nome;
+  pastaBase = sanitizeSegment(nome);                       // "João"
+} else {
+  if (nome.length < 2) return res.status(400).json({ error: 'Informe o nome do motorista' });
+  pastaBase = `Motorista sem cadastro/${sanitizeSegment(nome)}`;
+}
+
+// Timestamp do SERVIDOR (autoritário — o relógio do tablet não manda)
+const { agora } = await db.prepare(`SELECT ${db.NOW_SQL} AS agora`).get();
+const fileStamp = agora.replace(' ', '_').replace(/:/g, '-'); // 2026-06-08_14-30-00
+const pathKey   = `${pastaBase}/${fileStamp}_${tipo}.jpg`;
+
+// Upload para bucket PRIVADO — leitura só com URL assinada (TI)
+await storage.uploadFoto(pathKey, req.file.buffer, req.file.mimetype || 'image/jpeg');
+
+await db.prepare(
+  'INSERT INTO checkout_fotos (motorista_id, usuario_id, nome, cadastrado, tipo, storage_path) VALUES (?,?,?,?,?,?)'
+).run(motoristaId, usuarioId, nome, cadastrado ? 1 : 0, tipo, pathKey);
+
+res.status(201).json({ ok: true, nome, tipo, path: pathKey });</code></pre>
+      </div>
+
+      <div class="tab-panel" id="panel-report">
+        <div class="code-meta reveal">
+          <code class="file-badge">backend/src/controllers/reservasController.js — GET /api/reservas/relatorio</code>
+          <p>O relatório monta o <code>WHERE</code> dinamicamente a partir dos filtros recebidos — sempre com placeholders (zero SQL injection) — e calcula os agregados em memória numa única passada pelos resultados: por status, finalidade, veículo e colaborador.</p>
+        </div>
+        <pre><code class="language-javascript">async function relatorio(req, res) {
+  const { usuario_id, veiculo_id, status, inicio, fim, tipo } = req.query;
+
+  // WHERE dinâmico — sempre com placeholders, nunca concatenação
+  const where = [];
+  const params = [];
+  if (usuario_id) { where.push('r.usuario_id = ?');      params.push(usuario_id); }
+  if (veiculo_id) { where.push('r.veiculo_id = ?');      params.push(veiculo_id); }
+  if (status)     { where.push('r.status = ?');          params.push(status); }
+  if (inicio)     { where.push('r.data_retirada  >= ?'); params.push(inicio); }
+  if (fim)        { where.push('r.data_devolucao <= ?'); params.push(fim); }
+  if (tipo === 'reserva')   where.push('r.liberacao_direta = 0');
+  if (tipo === 'liberacao') where.push('r.liberacao_direta = 1');
+  const whereSql = where.length ? 'WHERE ' + where.join(' AND ') : '';
+
+  const rows = await db.prepare(`
+    SELECT r.*, u.nome AS usuario_nome, u.email AS usuario_email,
+           v.placa, v.modelo, v.marca, v.km_atual AS veiculo_km_atual
+    FROM reservas r
+    JOIN usuarios u ON u.id = r.usuario_id
+    JOIN veiculos v ON v.id = r.veiculo_id
+    ${whereSql}
+    ORDER BY r.data_retirada DESC
+    LIMIT 2000
+  `).all(...params);
+
+  // Agregados em UMA passada — mais rápido que N queries
+  const stats = {
+    total:      rows.length,
+    reservas:   rows.filter(r => !r.liberacao_direta).length,
+    liberacoes: rows.filter(r =>  r.liberacao_direta).length,
+    porStatus: {}, porFinalidade: {}, porVeiculo: {}, porColaborador: {},
+  };
+
+  rows.forEach(r => {
+    stats.porStatus[r.status]         = (stats.porStatus[r.status] || 0) + 1;
+    stats.porFinalidade[r.finalidade] = (stats.porFinalidade[r.finalidade] || 0) + 1;
+    const veic = `${r.marca} ${r.modelo} (${r.placa})`;
+    stats.porVeiculo[veic]            = (stats.porVeiculo[veic] || 0) + 1;
+    stats.porColaborador[r.usuario_nome] = (stats.porColaborador[r.usuario_nome] || 0) + 1;
+  });
+
+  res.json({ data: rows, stats });
+}</code></pre>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ═══════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">🚗 Controle de Veículos</div>
+          <p>Gestão completa de frota corporativa — reservas, controle de KM, troca de responsável auditada e quiosque com foto. Projeto full-stack com React, Node.js e PostgreSQL.</p>
+          <div class="footer-tags">
+            <span>React</span><span>Node.js</span><span>PostgreSQL</span><span>GSAP</span><span>Express</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Frontend</h4>
+          <ul>
+            <li>React 18</li><li>Vite 5</li><li>GSAP 3</li>
+            <li>React Router v6</li><li>PWA</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Backend</h4>
+          <ul>
+            <li>Node.js</li><li>Express</li><li>JWT</li>
+            <li>PostgreSQL</li><li>Supabase Storage</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Deploy</h4>
+          <ul>
+            <li>Vercel</li><li>Render</li>
+            <li>Supabase Cloud</li><li>GitHub</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Projeto Full-Stack · React + Node.js + PostgreSQL · 2026</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop">↑</button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
