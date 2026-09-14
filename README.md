@@ -1,3 +1,5 @@
+> Sistema descontinuado em 2026; as funções foram absorvidas pelo Trajeto.
+
 <div align="center">
 
 # 🚗 Controle de Veículos — Showcase
