@@ -1,4 +1,4 @@
-> Sistema descontinuado em 2026; as funções foram absorvidas pelo Trajeto.
+> Sistema descontinuado em agosto de 2026. O [Trajeto](https://github.com/ArturGabriel153/Trajeto-Showcase) assumiu a frota, com o histórico preservado. Esta vitrine fica como registro da primeira geração.
 
 <div align="center">
 
@@ -36,7 +36,7 @@ Colaboradores solicitam veículos, o gestor aprova e confirma entrega/devoluçã
 | **Contexto** | Comercial Maranguape — frota corporativa |
 | **Usuários** | Colaboradores + gestor de frota (admin) + TI |
 | **Substitui** | Controle informal de chaves, sem registro |
-| **Status** | Em uso pela operação |
+| **Status** | Descontinuado em agosto de 2026, substituído pelo Trajeto |
 
 ---
 
